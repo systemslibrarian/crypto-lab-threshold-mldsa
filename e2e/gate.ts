@@ -172,9 +172,29 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // real overflow was 15px of something else), and this lab has exactly that
     // decoy: the five-column research landscape table inside `.table-wrap`.
     const clipped = (el: Element): boolean => {
+      // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+      // the nearest scroller, so skip ancestors that do not establish one.
+      const pos = getComputedStyle(el).position;
+      if (pos === 'fixed') return false;
+      let needPositioned = pos === 'absolute';
       let n = el.parentElement;
       while (n && n !== doc) {
-        const ox = getComputedStyle(n).overflowX;
+        const style = getComputedStyle(n);
+        if (needPositioned) {
+          if (
+            style.position === 'static' &&
+            style.transform === 'none' &&
+            style.filter === 'none' &&
+            style.perspective === 'none' &&
+            !style.contain.includes('paint') &&
+            !style.contain.includes('layout')
+          ) {
+            n = n.parentElement;
+            continue;
+          }
+          needPositioned = false;
+        }
+        const ox = style.overflowX;
         if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return true;
         n = n.parentElement;
       }
