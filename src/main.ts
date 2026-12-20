@@ -50,7 +50,7 @@ app.innerHTML = `
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Quantum computers exist today. ML-DSA runs on ordinary computers and aims to protect signatures even if future machines can forge RSA signatures. Sharing signing authority addresses a separate risk. But ML-DSA's Fiat–Shamir-with-aborts and non-linear rounding make it far harder to split than classical Schnorr or BLS.</p>
+        <p class="cl-hero-why-text">Quantum computers already exist. Even a fault-tolerant one may be too small or slow for Q-Day, when it could forge signatures for deployed keys such as RSA. ML-DSA runs on ordinary computers and aims to resist such forgeries. Sharing signing authority addresses a separate risk. But ML-DSA's Fiat–Shamir-with-aborts and non-linear rounding make it far harder to split than classical Schnorr or BLS.</p>
       </aside>
     </header>
 
