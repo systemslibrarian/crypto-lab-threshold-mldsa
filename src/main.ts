@@ -50,7 +50,7 @@ app.innerHTML = `
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Post-quantum signatures will guard root CAs, ledgers, and firmware — targets too valuable to trust to one key holder. But ML-DSA's Fiat–Shamir-with-aborts and non-linear rounding make it far harder to split than classical Schnorr or BLS.</p>
+        <p class="cl-hero-why-text">Quantum computers exist today. ML-DSA runs on ordinary computers and aims to protect signatures even if future machines can forge RSA signatures. Sharing signing authority addresses a separate risk. But ML-DSA's Fiat–Shamir-with-aborts and non-linear rounding make it far harder to split than classical Schnorr or BLS.</p>
       </aside>
     </header>
 
