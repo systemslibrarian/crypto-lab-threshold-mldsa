@@ -182,3 +182,15 @@ vite
 The demo’s FIPS 204 path reconstructs the full key; the never-combine path uses non-FIPS toy parameters. These are limits of this implementation. [Celi et al., Efficient Threshold ML-DSA](https://www.usenix.org/conference/usenixsecurity26/presentation/celi), USENIX Security, August 2026, implements standard-verifier-compatible distributed signing in Go for up to six parties. The [Mithril author presentation](https://csrc.nist.gov/presentations/2026/mpts2026-3b7), 28 January 2026, states dishonest-majority security, DKG, and sharing an existing key while preserving its public key. This research is not a NIST threshold standard or a validation of this demo. [NIST IR 8214C](https://csrc.nist.gov/pubs/ir/8214/c/final), final 20 January 2026, calls for submissions.
 
 **Fault replay is a separate threat model.** [Meng, ePrint 2026/2566](https://eprint.iacr.org/2026/2566) (preprint; received 20 October, published 21 October 2026) reports Mithril implementation experiments under forced cross-session sample replay, such as RNG state rollback, with coordinator-visible per-party responses. These conditions enable share recovery even while individual signatures verify; faulting enough participants can expose the threshold key. Malicious-participant security does not automatically cover this fault model. The paper's other scheme analyses have different evidence levels; this is not a blanket break of threshold signatures. Neither the reconstructed-key FIPS path nor the never-combine toy path implements Mithril or reproduces this attack. Exhibit 4 links the source beside the research comparison.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **ML-DSA standard.** National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Defining standard for the verifier-compatible signature format discussed by the lab.
+- **Trilithium published construction.** Semjon-Sona Kravtšenko, Peeter Laud, Nikita Snetkov. Trilithium: Efficient and Universally Composable Distributed ML-DSA Signing. Computer Security – ESORICS 2026, pp. 502–521 (online 2026; proceedings citation 2027). [doi:10.1007/978-3-032-38695-3_25](https://doi.org/10.1007/978-3-032-38695-3_25). Published chapter; its three-author byline is distinct from the earlier four-author preprint. The lab’s split-custody demonstration remains separately scoped.
+- **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output primitives in ML-DSA.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

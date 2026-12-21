@@ -1,0 +1,26 @@
+[
+  {
+    "label": "ML-DSA standard",
+    "citation": "National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024.",
+    "doi": "10.6028/NIST.FIPS.204",
+    "catalogId": "CL11488",
+    "checkedUtc": "2026-12-21",
+    "note": "Defining standard for the verifier-compatible signature format discussed by the lab."
+  },
+  {
+    "label": "Trilithium published construction",
+    "citation": "Semjon-Sona Kravtšenko, Peeter Laud, Nikita Snetkov. Trilithium: Efficient and Universally Composable Distributed ML-DSA Signing. Computer Security – ESORICS 2026, pp. 502–521 (online 2026; proceedings citation 2027).",
+    "doi": "10.1007/978-3-032-38695-3_25",
+    "catalogId": "CL3331",
+    "checkedUtc": "2026-12-21",
+    "note": "Published chapter; its three-author byline is distinct from the earlier four-author preprint. The lab’s split-custody demonstration remains separately scoped."
+  },
+  {
+    "label": "SHA-3 and SHAKE functions",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "Defining standard for the hash and extendable-output primitives in ML-DSA."
+  }
+]
