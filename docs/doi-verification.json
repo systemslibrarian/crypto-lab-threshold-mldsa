@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:05:23.510040+00:00",
+  "checkedUtc": "2026-12-22T02:53:06.346502+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -69,6 +69,65 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "doi": "10.1007/978-3-030-81652-0_2",
+      "crossrefDoi": "10.1007/978-3-030-81652-0_2",
+      "title": "FROST: Flexible Round-Optimized Schnorr Threshold Signatures",
+      "authors": [
+        "Chelsea Komlo",
+        "Ian Goldberg"
+      ],
+      "editors": [],
+      "year": 2021,
+      "publisher": "Springer International Publishing",
+      "citation": "Chelsea Komlo, Ian Goldberg. FROST: Flexible Round-Optimized Schnorr Threshold Signatures. Selected Areas in Cryptography — SAC 2020, LNCS 12804, pp. 34–65, 2021.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-030-81652-0_2",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-030-81652-0_2",
+      "catalogId": "CL264",
+      "checkedUtc": "2026-12-22T02:53:06.346466+00:00",
+      "editionNote": "The catalog stores ePrint 2020/852 without a DOI. The DOI identifies the 2021 Springer publication of the same titled Komlo–Goldberg work at SAC 2020; preprint and proceedings byte equivalence is not asserted.",
+      "catalogRowAtCheck": 372,
+      "catalogIdentityStatus": "Catalog identifies the FROST work through ePrint 2020/852 without a DOI. Reading uses its published SAC 2020 chapter, published in 2021. Work lineage matched; report/chapter byte equivalence is not claimed."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:53:06.346498+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.FIPS.204",
+        "catalogId": "CL11488",
+        "catalogRowAtCheck": 35054,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "Defining standard for the verifier-compatible signature format discussed by the lab."
+      },
+      {
+        "doi": "10.1007/978-3-032-38695-3_25",
+        "catalogId": "CL3331",
+        "catalogRowAtCheck": 3589,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Catalog identifies the original Trilithium work without a DOI in column N. Published chapter DOI and title match the existing independently verified construction reading; work identity, not file equivalence.",
+        "selectionReason": "Published chapter; its three-author byline is distinct from the earlier four-author preprint. The lab’s split-custody demonstration remains separately scoped."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.202",
+        "catalogId": "CL11472",
+        "catalogRowAtCheck": 35038,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "Defining standard for the hash and extendable-output primitives in ML-DSA."
+      },
+      {
+        "doi": "10.1007/978-3-030-81652-0_2",
+        "catalogId": "CL264",
+        "catalogRowAtCheck": 372,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Catalog identifies the FROST work through ePrint 2020/852 without a DOI. Reading uses its published SAC 2020 chapter, published in 2021. Work lineage matched; report/chapter byte equivalence is not claimed.",
+        "selectionReason": "The original FROST construction provides the classical threshold-Schnorr comparison named in the lab’s learning path. Compare its distributed-signing design with the distinct ML-DSA research; it is not a lattice signature or a proof of this lab’s toy composition."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four relevant Master Catalog DOI readings for commitment and authenticated-channel components and the threshold-signature learning path. Original construction papers and normative specifications selected for a named layer; comparison sources do not certify custom lab compositions."
 }

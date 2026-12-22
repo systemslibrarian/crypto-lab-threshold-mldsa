@@ -22,5 +22,13 @@
     "catalogId": "CL11472",
     "checkedUtc": "2026-12-21",
     "note": "Defining standard for the hash and extendable-output primitives in ML-DSA."
+  },
+  {
+    "label": "The original FROST construction",
+    "citation": "Chelsea Komlo, Ian Goldberg. FROST: Flexible Round-Optimized Schnorr Threshold Signatures. Selected Areas in Cryptography — SAC 2020, LNCS 12804, pp. 34–65, 2021.",
+    "doi": "10.1007/978-3-030-81652-0_2",
+    "catalogId": "CL264",
+    "checkedUtc": "2026-12-22",
+    "note": "The original FROST construction provides the classical threshold-Schnorr comparison named in the lab’s learning path. Compare its distributed-signing design with the distinct ML-DSA research; it is not a lattice signature or a proof of this lab’s toy composition."
   }
 ]
