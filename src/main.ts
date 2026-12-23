@@ -54,6 +54,16 @@ app.innerHTML = `
       </aside>
     </header>
 
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why threshold ML-DSA is hard</a></li>
+        <li><a class="exhibit-strip-item" href="#stop-walk"><span class="exhibit-strip-num" aria-hidden="true">02</span> Walk a signing round, one step at a time</a></li>
+        <li><a class="exhibit-strip-item" href="#live-demo"><span class="exhibit-strip-num" aria-hidden="true">03</span> Live two-party signing</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Published threshold ML-DSA landscape</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Why it matters</a></li>
+      </ol>
+    </nav>
+
     <section class="notice-row" aria-label="Protocol status">
       <div id="status-banner" class="status-banner tone-idle" role="status" aria-live="polite" aria-atomic="true">Initializing the two-party ML-DSA-65 demo…</div>
     </section>
@@ -68,16 +78,6 @@ app.innerHTML = `
         <li><a href="#stop-live"><span class="guided-num">5</span> Sign live — and read both verdicts</a></li>
       </ol>
       <p class="small-note guided-path-note">New here? Follow 1→5 in order. Each stop builds the intuition for the next; the research table and benchmark are optional depth once you've walked the path.</p>
-    </nav>
-
-    <nav class="exhibit-strip" aria-label="Exhibits">
-      <ol role="list">
-        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why threshold ML-DSA is hard</a></li>
-        <li><a class="exhibit-strip-item" href="#stop-walk"><span class="exhibit-strip-num" aria-hidden="true">02</span> Walk a signing round, one step at a time</a></li>
-        <li><a class="exhibit-strip-item" href="#live-demo"><span class="exhibit-strip-num" aria-hidden="true">03</span> Live two-party signing</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Published threshold ML-DSA landscape</a></li>
-        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Why it matters</a></li>
-      </ol>
     </nav>
 
     <section class="protocol-stage panel" aria-label="Two-party signing stage">

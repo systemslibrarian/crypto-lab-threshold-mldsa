@@ -37,7 +37,7 @@
     "doi": "10.46586/tches.v2025.i4.817-847",
     "catalogId": "CL1465",
     "checkedUtc": "2026-12-23",
-    "note": "Recovers the whole Dilithium key from the challenges and responses of rejected attempts, read from single power traces of a Cortex-M4; the reason the lab's glossary asks the parties to decide accept or reject without revealing a rejected z."
+    "note": "Recovers the Dilithium private key from the challenges and responses of rejected attempts, read from single power traces of a Cortex-M4; a practical case of why the lab's glossary says the parties must decide accept or reject without revealing a rejected z."
   },
   {
     "label": "Fault-induced nonce reuse",
@@ -45,7 +45,7 @@
     "doi": "10.46586/tches.v2018.i3.21-43",
     "catalogId": "CL1849",
     "checkedUtc": "2026-12-23",
-    "note": "Shows that one random fault makes deterministic Dilithium reuse a nonce and give up a secret-key element, even when the faulted signatures still verify; the single-signer form of the nonce rule in the glossary and of the fault-replay research in Exhibit 4."
+    "note": "Shows that a single random fault can make deterministic Dilithium reuse a nonce and give up a secret-key element, and that a partial nonce reuse does so while the faulted signatures still verify; the single-signer form of the nonce rule in the glossary and of the fault-replay research in Exhibit 4."
   },
   {
     "label": "SHA-3 and SHAKE functions",
