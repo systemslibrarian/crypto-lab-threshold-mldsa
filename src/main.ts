@@ -70,6 +70,16 @@ app.innerHTML = `
       <p class="small-note guided-path-note">New here? Follow 1→5 in order. Each stop builds the intuition for the next; the research table and benchmark are optional depth once you've walked the path.</p>
     </nav>
 
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why threshold ML-DSA is hard</a></li>
+        <li><a class="exhibit-strip-item" href="#stop-walk"><span class="exhibit-strip-num" aria-hidden="true">02</span> Walk a signing round, one step at a time</a></li>
+        <li><a class="exhibit-strip-item" href="#live-demo"><span class="exhibit-strip-num" aria-hidden="true">03</span> Live two-party signing</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Published threshold ML-DSA landscape</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Why it matters</a></li>
+      </ol>
+    </nav>
+
     <section class="protocol-stage panel" aria-label="Two-party signing stage">
       <div class="party-panel server-panel">
         <div class="party-head">
@@ -192,7 +202,7 @@ app.innerHTML = `
     </section>
 
     <section class="exhibits-grid">
-      <article class="panel exhibit">
+      <article id="exhibit-1" class="panel exhibit">
         <h3>Exhibit 1 — Why threshold ML-DSA is hard</h3>
         <div class="comparison-stack">
           <div class="mini-card bls-card">
@@ -325,7 +335,7 @@ app.innerHTML = `
         <div id="protocol-log" class="log-panel" role="log" tabindex="0" aria-live="polite" aria-relevant="additions text">Awaiting the first signing run…</div>
       </article>
 
-      <article class="panel exhibit">
+      <article id="exhibit-4" class="panel exhibit">
         <h3>Exhibit 4 — Published threshold ML-DSA landscape</h3>
         <div class="table-wrap" role="region" tabindex="0" aria-label="Published threshold ML-DSA landscape, scrollable table">
           <table>
@@ -430,7 +440,7 @@ app.innerHTML = `
         </details>
       </article>
 
-      <article class="panel exhibit applications-exhibit">
+      <article id="exhibit-5" class="panel exhibit applications-exhibit">
         <h3>Exhibit 5 — Why it matters</h3>
         <ul class="app-list">
           <li><strong>Root CAs:</strong> no single HSM can forge a post-quantum root signature.</li>
@@ -449,18 +459,10 @@ app.innerHTML = `
       </article>
     </section>
 
-    <section class="panel footer-panel" aria-label="Research anchors and related demos">
-      <h3>Research anchors</h3>
+    <section class="panel anchors-panel" aria-labelledby="research-anchors-heading">
+      <h3 id="research-anchors-heading">Research anchors</h3>
       <p>
         Trilithium: Dufka, Kravtšenko, Laud, Snetkov (ePrint 2025/675). Quorus: Bienstock, de Castro, Escudero, Polychroniadou, Takahashi (ePrint 2025/1163). TOPCOAT: Snetkov, Vakarjuk, Laud — 2024 two-party HighBits compression over pre-standard CRYSTALS-Dilithium (Discover Computing 27(1):18). Hermine: an efficient lattice-based FROST-like threshold signature — Borin, Celi, del Pino, Espitau, Katsumata, Niot, Prest, Takemure (ePrint 2026/419), superseding the withdrawn ePrint 2025/871. Unmasking TRaccoon: del Pino, Katsumata, Niot, Reichle, Takemure (ePrint 2025/849).
-      </p>
-      <p class="related-demos">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">crypto-lab-dilithium-seal</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">crypto-lab-frost-threshold</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">crypto-lab-threshold-decrypt</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">crypto-lab-vss-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/">crypto-lab-hybrid-sign</a>
       </p>
     </section>
   </div>
@@ -1562,5 +1564,44 @@ benchmarkButton.addEventListener('click', () => {
 phoneToggleButton.addEventListener('click', () => {
   togglePhoneState();
 });
+
+/** The exhibit strip underlines the exhibit being read: the one whose top most
+ * recently passed just under the sticky top bar. A strip link lands its exhibit
+ * at the html scroll-padding-top plus the target's scroll-margin-top (88 + 96
+ * px), so a little more than that counts as "reached". Exhibits 1 and 2 share a
+ * row on a desktop; when two tops tie, the one the reader jumped to wins. */
+const stripLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+function markCurrentExhibit(): void {
+  let current = -1;
+  let currentTop = -Infinity;
+  stripLinks.forEach((link, index) => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    const top = Math.round(target.getBoundingClientRect().top);
+    if (top > 200) return;
+    if (top > currentTop || (top === currentTop && link.hash === location.hash)) {
+      current = index;
+      currentTop = top;
+    }
+  });
+  stripLinks.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+let stripFrame = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (stripFrame) return;
+    stripFrame = requestAnimationFrame(() => {
+      stripFrame = 0;
+      markCurrentExhibit();
+    });
+  },
+  { passive: true },
+);
+window.addEventListener('hashchange', markCurrentExhibit);
+markCurrentExhibit();
 
 void runInitialChecks();
