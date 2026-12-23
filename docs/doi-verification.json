@@ -89,6 +89,83 @@
       "editionNote": "The catalog stores ePrint 2020/852 without a DOI. The DOI identifies the 2021 Springer publication of the same titled Komlo–Goldberg work at SAC 2020; preprint and proceedings byte equivalence is not asserted.",
       "catalogRowAtCheck": 372,
       "catalogIdentityStatus": "Catalog identifies the FROST work through ePrint 2020/852 without a DOI. Reading uses its published SAC 2020 chapter, published in 2021. Work lineage matched; report/chapter byte equivalence is not claimed."
+    },
+    {
+      "doi": "10.46586/tches.v2018.i1.238-268",
+      "title": "CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme",
+      "authors": [
+        "Léo Ducas",
+        "Eike Kiltz",
+        "Tancrède Lepoint",
+        "Vadim Lyubashevsky",
+        "Peter Schwabe",
+        "Gregor Seiler",
+        "Damien Stehlé"
+      ],
+      "year": 2018,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "catalogId": "CL234",
+      "citation": "Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler, Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2018(1), pp. 238–268, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2018.i1.238-268",
+      "pages": "238-268",
+      "editionNote": "The catalog row stores the 2017 ePrint (2017/633) without a DOI; the DOI is the 2018 TCHES publication of the same titled work by the same seven authors. OpenAlex gives the title, authors and the abstract checked against the note."
+    },
+    {
+      "doi": "10.1007/s00145-022-09425-3",
+      "title": "Two-Round n-out-of-n and Multi-Signatures and Trapdoor Commitment from Lattices",
+      "authors": [
+        "Ivan Damgård",
+        "Claudio Orlandi",
+        "Akira Takahashi",
+        "Mehdi Tibouchi"
+      ],
+      "year": 2022,
+      "venue": "Journal of Cryptology",
+      "catalogId": "CL3363",
+      "citation": "Ivan Damgård, Claudio Orlandi, Akira Takahashi, Mehdi Tibouchi. Two-Round n-out-of-n and Multi-Signatures and Trapdoor Commitment from Lattices. Journal of Cryptology 35(2), article 14, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-022-09425-3",
+      "volume": "35",
+      "issue": "2",
+      "articleNumber": "14",
+      "editionNote": "The catalog lists this DOI twice (CL3363 and CL22361, both from ePrint 2020/1110); the reading uses CL3363. The note was checked against the OpenAlex abstract (aborts after the first message, homomorphic commitments, module SIS and LWE)."
+    },
+    {
+      "doi": "10.46586/tches.v2025.i4.817-847",
+      "title": "Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks",
+      "authors": [
+        "Yuanyuan Zhou",
+        "Weijia Wang",
+        "Yiteng Sun",
+        "Yu Yu"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "catalogId": "CL1465",
+      "citation": "Yuanyuan Zhou, Weijia Wang, Yiteng Sun, Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2025(4), pp. 817–847, 2025.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i4.817-847",
+      "volume": "2025",
+      "issue": "4",
+      "pages": "817-847",
+      "editionNote": "The note was checked against the OpenAlex abstract (key recovery from rejected signatures' challenges and responses, single-trace power leakage on an ARM Cortex-M4)."
+    },
+    {
+      "doi": "10.46586/tches.v2018.i3.21-43",
+      "title": "Differential Fault Attacks on Deterministic Lattice Signatures",
+      "authors": [
+        "Leon Groot Bruinderink",
+        "Peter Pessl"
+      ],
+      "year": 2018,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "catalogId": "CL1849",
+      "citation": "Leon Groot Bruinderink, Peter Pessl. Differential Fault Attacks on Deterministic Lattice Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2018(3), pp. 21–43, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2018.i3.21-43",
+      "pages": "21-43",
+      "editionNote": "The note was checked against the OpenAlex abstract (single random faults cause nonce reuse in deterministic Dilithium and qTESLA, partial nonce reuse keeps signatures valid, one secret-key element is extracted)."
     }
   ],
   "catalogSelection": {

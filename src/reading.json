@@ -8,12 +8,44 @@
     "note": "Defining standard for the verifier-compatible signature format discussed by the lab."
   },
   {
+    "label": "Original CRYSTALS-Dilithium paper",
+    "citation": "Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler, Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2018(1), pp. 238–268, 2018.",
+    "doi": "10.46586/tches.v2018.i1.238-268",
+    "catalogId": "CL234",
+    "checkedUtc": "2026-12-23",
+    "note": "The scheme that FIPS 204 standardizes as ML-DSA, as its designers first published it: a lattice signature built without Gaussian sampling so that it can run in constant time, and the single-signer algorithm this lab splits between a server and a phone."
+  },
+  {
+    "label": "Distributed Fiat–Shamir-with-aborts signing",
+    "citation": "Ivan Damgård, Claudio Orlandi, Akira Takahashi, Mehdi Tibouchi. Two-Round n-out-of-n and Multi-Signatures and Trapdoor Commitment from Lattices. Journal of Cryptology 35(2), article 14, 2022.",
+    "doi": "10.1007/s00145-022-09425-3",
+    "catalogId": "CL3363",
+    "checkedUtc": "2026-12-23",
+    "note": "Lattice n-out-of-n signing in the Fiat–Shamir-with-aborts style of the never-combine path, with a proof from module SIS and LWE; it explains that a party which aborts after sending its first message can leak, and hides that message in a homomorphic commitment, a step the toy path here leaves out."
+  },
+  {
     "label": "Trilithium published construction",
     "citation": "Semjon-Sona Kravtšenko, Peeter Laud, Nikita Snetkov. Trilithium: Efficient and Universally Composable Distributed ML-DSA Signing. Computer Security – ESORICS 2026, pp. 502–521 (online 2026; proceedings citation 2027).",
     "doi": "10.1007/978-3-032-38695-3_25",
     "catalogId": "CL3331",
     "checkedUtc": "2026-12-21",
     "note": "Published chapter; its three-author byline is distinct from the earlier four-author preprint. The lab’s split-custody demonstration remains separately scoped."
+  },
+  {
+    "label": "Side-channel key recovery from rejected signatures",
+    "citation": "Yuanyuan Zhou, Weijia Wang, Yiteng Sun, Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2025(4), pp. 817–847, 2025.",
+    "doi": "10.46586/tches.v2025.i4.817-847",
+    "catalogId": "CL1465",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers the whole Dilithium key from the challenges and responses of rejected attempts, read from single power traces of a Cortex-M4; the reason the lab's glossary asks the parties to decide accept or reject without revealing a rejected z."
+  },
+  {
+    "label": "Fault-induced nonce reuse",
+    "citation": "Leon Groot Bruinderink, Peter Pessl. Differential Fault Attacks on Deterministic Lattice Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2018(3), pp. 21–43, 2018.",
+    "doi": "10.46586/tches.v2018.i3.21-43",
+    "catalogId": "CL1849",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that one random fault makes deterministic Dilithium reuse a nonce and give up a secret-key element, even when the faulted signatures still verify; the single-signer form of the nonce rule in the glossary and of the fault-replay research in Exhibit 4."
   },
   {
     "label": "SHA-3 and SHAKE functions",

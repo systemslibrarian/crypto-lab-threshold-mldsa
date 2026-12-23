@@ -1,0 +1,8 @@
+[
+  { "id": "dilithium-seal", "title": "Dilithium Seal" },
+  { "id": "dilithium-reject", "title": "Dilithium Reject" },
+  { "id": "frost-threshold", "title": "FROST Threshold" },
+  { "id": "threshold-decrypt", "title": "Threshold Decrypt" },
+  { "id": "vss-gate", "title": "VSS Gate" },
+  { "id": "hybrid-sign", "title": "Hybrid Sign" }
+]

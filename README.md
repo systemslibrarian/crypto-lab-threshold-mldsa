@@ -94,13 +94,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — single-party ML-DSA (FIPS 204) signing, the primitive this threshold demo distributes.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — the classical threshold signature (FROST over Ed25519) that lattice schemes are compared against.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — `t-of-n` threshold cryptography applied to decryption instead of signing.
-- [crypto-lab-vss-gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) — the verifiable secret sharing that underpins distributed key generation.
-- [crypto-lab-hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) — composite Ed25519 + ML-DSA-65 signatures for the PQC migration path.
-
 ## What's Real and What's Simulated
 
 A cryptography demo earns trust by being precise about its own limits. This one draws a hard line:
@@ -171,12 +164,6 @@ typescript
 vite
 ```
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Research boundary (checked 22 October 2026)
 
 The demo’s FIPS 204 path reconstructs the full key; the never-combine path uses non-FIPS toy parameters. These are limits of this implementation. [Celi et al., Efficient Threshold ML-DSA](https://www.usenix.org/conference/usenixsecurity26/presentation/celi), USENIX Security, August 2026, implements standard-verifier-compatible distributed signing in Go for up to six parties. The [Mithril author presentation](https://csrc.nist.gov/presentations/2026/mpts2026-3b7), 28 January 2026, states dishonest-majority security, DKG, and sharing an existing key while preserving its public key. This research is not a NIST threshold standard or a validation of this demo. [NIST IR 8214C](https://csrc.nist.gov/pubs/ir/8214/c/final), final 20 January 2026, calls for submissions.
@@ -187,11 +174,36 @@ The demo’s FIPS 204 path reconstructs the full key; the never-combine path use
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **ML-DSA standard.** National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Defining standard for the verifier-compatible signature format discussed by the lab.
+- **Original CRYSTALS-Dilithium paper.** Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler, Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2018(1), pp. 238–268, 2018. [doi:10.46586/tches.v2018.i1.238-268](https://doi.org/10.46586/tches.v2018.i1.238-268). The scheme that FIPS 204 standardizes as ML-DSA, as its designers first published it: a lattice signature built without Gaussian sampling so that it can run in constant time, and the single-signer algorithm this lab splits between a server and a phone.
+- **Distributed Fiat–Shamir-with-aborts signing.** Ivan Damgård, Claudio Orlandi, Akira Takahashi, Mehdi Tibouchi. Two-Round n-out-of-n and Multi-Signatures and Trapdoor Commitment from Lattices. Journal of Cryptology 35(2), article 14, 2022. [doi:10.1007/s00145-022-09425-3](https://doi.org/10.1007/s00145-022-09425-3). Lattice n-out-of-n signing in the Fiat–Shamir-with-aborts style of the never-combine path, with a proof from module SIS and LWE; it explains that a party which aborts after sending its first message can leak, and hides that message in a homomorphic commitment, a step the toy path here leaves out.
 - **Trilithium published construction.** Semjon-Sona Kravtšenko, Peeter Laud, Nikita Snetkov. Trilithium: Efficient and Universally Composable Distributed ML-DSA Signing. Computer Security – ESORICS 2026, pp. 502–521 (online 2026; proceedings citation 2027). [doi:10.1007/978-3-032-38695-3_25](https://doi.org/10.1007/978-3-032-38695-3_25). Published chapter; its three-author byline is distinct from the earlier four-author preprint. The lab’s split-custody demonstration remains separately scoped.
+- **Side-channel key recovery from rejected signatures.** Yuanyuan Zhou, Weijia Wang, Yiteng Sun, Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2025(4), pp. 817–847, 2025. [doi:10.46586/tches.v2025.i4.817-847](https://doi.org/10.46586/tches.v2025.i4.817-847). Recovers the whole Dilithium key from the challenges and responses of rejected attempts, read from single power traces of a Cortex-M4; the reason the lab's glossary asks the parties to decide accept or reject without revealing a rejected z.
+- **Fault-induced nonce reuse.** Leon Groot Bruinderink, Peter Pessl. Differential Fault Attacks on Deterministic Lattice Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2018(3), pp. 21–43, 2018. [doi:10.46586/tches.v2018.i3.21-43](https://doi.org/10.46586/tches.v2018.i3.21-43). Shows that one random fault makes deterministic Dilithium reuse a nonce and give up a secret-key element, even when the faulted signatures still verify; the single-signer form of the nonce rule in the glossary and of the fault-replay research in Exhibit 4.
 - **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output primitives in ML-DSA.
 - **The original FROST construction.** Chelsea Komlo, Ian Goldberg. FROST: Flexible Round-Optimized Schnorr Threshold Signatures. Selected Areas in Cryptography — SAC 2020, LNCS 12804, pp. 34–65, 2021. [doi:10.1007/978-3-030-81652-0_2](https://doi.org/10.1007/978-3-030-81652-0_2). The original FROST construction provides the classical threshold-Schnorr comparison named in the lab’s learning path. Compare its distributed-signing design with the distinct ML-DSA research; it is not a lattice signature or a proof of this lab’s toy composition.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
