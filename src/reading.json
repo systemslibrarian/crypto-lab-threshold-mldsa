@@ -62,5 +62,16 @@
     "catalogId": "CL264",
     "checkedUtc": "2026-12-22",
     "note": "The original FROST construction provides the classical threshold-Schnorr comparison named in the lab’s learning path. Compare its distributed-signing design with the distinct ML-DSA research; it is not a lattice signature or a proof of this lab’s toy composition."
+  },
+  {
+    "label": "Map of threshold ML-DSA designs",
+    "citation": "Claude (Anthropic), “Threshold ML-DSA,” crypto-notes, note 000001, December 2026. Preprint, AI-written, not peer reviewed.",
+    "doi": null,
+    "officialSource": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000001-threshold-ml-dsa",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published only as a note in Anthropic’s crypto-notes GitHub repository; no DOI is registered.",
+    "catalogId": "none",
+    "checkedUtc": "2026-12-25",
+    "note": "Surveys published schemes and 35 of its own designs for threshold signatures that an unmodified FIPS 204 verifier accepts at ML-DSA-65, sorted by how each handles the rejection test and generates the nonce. Useful for seeing why rejection sampling makes the threshold setting hard. None of its designs is implemented in this lab."
   }
 ]
